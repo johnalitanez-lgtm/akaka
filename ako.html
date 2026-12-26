@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradePro Dashboard v2.0 - JavaScript Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="sus.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-graduation-cap"></i> GradePro Dashboard v2.0</h1>
+            <p>Professional JavaScript Learning Platform 🚀</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-primary" onclick="handleLogin()">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <button class="btn btn-secondary" id="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-sun"></i> Light Mode
+            </button>
+            <button class="btn btn-success" onclick="showMenu()">
+                <i class="fas fa-bars"></i> Menu
+            </button>
+            <button class="btn btn-info" onclick="goHome()">
+                <i class="fas fa-home"></i> Home
+            </button>
+            <button class="btn btn-secondary" onclick="showAbout()">
+                <i class="fas fa-info-circle"></i> About
+            </button>
+            <button class="btn btn-secondary" onclick="showContact()">
+                <i class="fas fa-envelope"></i> Contact
+            </button>
+        </div>
+
+        <!-- View Title -->
+        <div id="view-title">Welcome to GradePro! 🎓</div>
+
+        <!-- Output Window -->
+        <div id="output-window"></div>
+
+        <!-- Student Grade Calculator - Exercise 4 -->
+        <div id="exercise-4" class="exercise-content" style="display: none;">
+            <div class="grade-calculator">
+                <h2><i class="fas fa-calculator"></i> Student Grade Calculator</h2>
+                <div class="input-group">
+                    <label for="quiz-score">Quiz Average (0-100):</label>
+                    <input type="number" id="quiz-score" min="0" max="100" placeholder="Enter quiz score">
+                </div>
+                <div class="input-group">
+                    <label for="exam-score">Exam Score (0-100):</label>
+                    <input type="number" id="exam-score" min="0" max="100" placeholder="Enter exam score">
+                </div>
+                <div class="input-group">
+                    <label for="mco-score">MCO Score (0-100):</label>
+                    <input type="number" id="mco-score" min="0" max="100" placeholder="Enter MCO score">
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary" id="calculate-btn">
+                        <i class="fas fa-calculator"></i> Calculate Grade
+                    </button>
+                    <button class="btn btn-secondary" id="reset-btn">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                    <button class="btn btn-info" onclick="goHome()">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+                <div id="results" class="results" style="display: none;">
+                    <h3>Results:</h3>
+                    <div class="result-item">
+                        <span>Final Grade:</span>
+                        <span id="final-grade">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Grade:</span>
+                        <span id="letter-grade">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu -->
+        <div id="menu">
+            <div class="menu-grid">
+                <div class="menu-item" onclick="runLogic(1)">
+                    <h3><i class="fas fa-bell"></i> 1. Alert & Console</h3>
+                    <p>User interaction basics</p>
+                </div>
+                <div class="menu-item" onclick="runLogic(2)">
+                    <h3><i class="fas fa-tag"></i> 2. Variables</h3>
+                    <p>Data types & storage</p>
+                </div>
+                <div class="menu-item" onclick="runLogic(3)">
+                    <h3><i class="fas fa-calculator"></i> 3. Calculator</h3>
+                    <p>Math operations</p>
+                </div>
+                <div class="menu-item" onclick="runLogic(4)">
+                    <h3><i class="fas fa-keyboard"></i> 4. Prompts</h3>
+                    <p>User input handling</p>
+                </div>
+                <div class="menu-item" onclick="runLogic(5)">
+                    <h3><i class="fas fa-toggle-on"></i> 5. Conditionals</h3>
+                    <p>if/else statements</p>
+                </div>
+                <div class="menu-item" onclick="runLogic(6)">
+                    <h3><i class="fas fa-redo"></i> 6. Loops</h3>
+                    <p>For & while loops</p>
+                </div>
+                <div class="menu-item" onclick="runLogic(7)">
+                    <h3><i class="fas fa-mouse-pointer"></i> 7. Events</h3>
+                    <p>Click & mouse events</p>
+                </div>
+                <div class="menu-item" onclick="runDom(1)">
+                    <h3><i class="fas fa-palette"></i> 8. Background Color</h3>
+                    <p>Change page styles</p>
+                </div>
+                <div class="menu-item" onclick="runDom(2)">
+                    <h3><i class="fas fa-adjust"></i> 9. Dark Mode</h3>
+                    <p>Global theme toggle</p>
+                </div>
+                <div class="menu-item" onclick="runDom(3)">
+                    <h3><i class="fas fa-plus"></i> 10. Dynamic List</h3>
+                    <p>Add/remove elements</p>
+                </div>
+                <div class="menu-item" onclick="runDom(4)">
+                    <h3><i class="fas fa-trash"></i> 11. Remove Elements</h3>
+                    <p>Element deletion</p>
+                </div>
+                <div class="menu-item" onclick="runDom(5)">
+                    <h3><i class="fas fa-text-width"></i> 12. Char Counter</h3>
+                    <p>Real-time text counter</p>
+                </div>
+                <div class="menu-item" onclick="runDom(6)">
+                    <h3><i class="fas fa-plus-circle"></i> 13. Addition Tool</h3>
+                    <p>Number calculator</p>
+                </div>
+                <div class="menu-item" onclick="runDom(7)">
+                    <h3><i class="fas fa-image"></i> 14. Image Gallery</h3>
+                    <p>Dynamic images</p>
+                </div>
+                <div class="menu-item" onclick="runDom(8)">
+                    <h3><i class="fas fa-list"></i> 15. To-Do List</h3>
+                    <p>Complete app with persistence</p>
+                </div>
+                <div class="menu-item" onclick="showExercise4()" style="background: linear-gradient(45deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h3><i class="fas fa-award"></i> 🆕 16. Student Grade Calculator</h3>
+                    <p>Complete grade calculation app</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Work Area -->
+        <div id="work-area"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
